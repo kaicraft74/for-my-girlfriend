@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Quest - A Game of Memories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background"></div>
+    
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-container">
+            <h1 class="title">💕 Love Quest 💕</h1>
+            <p class="subtitle">A Journey Through Our Memories</p>
+            
+            <div class="story-text">
+                <p>Welcome to the Love Quest! Your mission is to help me find the love letters and memories hidden throughout our world of experiences together.</p>
+                <p>Each puzzle you solve will unlock precious moments we've shared and reveal how much you mean to me.</p>
+                <p>Are you ready to begin this adventure of love?</p>
+            </div>
+            
+            <button id="startBtn" class="btn btn-primary">Start the Quest 🚀</button>
+        </div>
+    </div>
+
+    <!-- Level Selection Screen -->
+    <div id="levelScreen" class="screen">
+        <div class="level-container">
+            <h2>Choose Your Challenge</h2>
+            <p class="level-subtitle">Test your knowledge of our love story</p>
+            
+            <div class="level-grid">
+                <div class="level-card" data-level="1">
+                    <div class="level-icon">🧠</div>
+                    <h3>Memory Trivia</h3>
+                    <p>Answer questions about our memories</p>
+                </div>
+                <div class="level-card" data-level="2">
+                    <div class="level-icon">🎨</div>
+                    <h3>Puzzle Picture</h3>
+                    <p>Complete the puzzle of us</p>
+                </div>
+                <div class="level-card" data-level="3">
+                    <div class="level-icon">🎮</div>
+                    <h3>Memory Match</h3>
+                    <p>Match our special moments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 1: Memory Trivia -->
+    <div id="level1Screen" class="screen">
+        <div class="level-container">
+            <div class="level-header">
+                <h2>Level 1: Memory Trivia 🧠</h2>
+                <div class="progress-bar">
+                    <div id="trivia-progress" class="progress-fill"></div>
+                </div>
+                <p id="trivia-counter">Question 1 of 3</p>
+            </div>
+            
+            <div class="trivia-content">
+                <p id="trivia-question" class="question"></p>
+                <div id="trivia-options" class="options"></div>
+            </div>
+            
+            <div class="level-message" id="trivia-message"></div>
+            <button id="nextTriviaBtn" class="btn btn-primary" style="display: none;">Next Question ➜</button>
+        </div>
+    </div>
+
+    <!-- Trivia Score Screen -->
+    <div id="scoreScreen" class="screen">
+        <div class="level-container">
+            <div class="score-header">
+                <h2>Your Trivia Score</h2>
+            </div>
+            
+            <div class="score-display">
+                <div class="score-circle">
+                    <div class="score-number" id="scoreDisplay">0/3</div>
+                </div>
+            </div>
+            
+            <div class="score-message" id="scoreMessage"></div>
+            
+            <p class="score-text">Each answer reveals how well you know our love story!</p>
+            
+            <button id="continueBtn" class="btn btn-primary">Continue to Next Challenge ➜</button>
+        </div>
+    </div>
+
+    <!-- Level 2: Word Puzzle -->
+    <div id="level2Screen" class="screen">
+        <div class="level-container">
+            <div class="level-header">
+                <h2>Level 2: Word Puzzle 🎨</h2>
+                <p>Unscramble the letters to spell a word of love!</p>
+            </div>
+            
+            <div class="puzzle-container">
+                <div class="scrambled-letters" id="scrambledDisplay"></div>
+                <input type="text" id="puzzleInput" class="puzzle-input" placeholder="Type the unscrambled word here..." autocomplete="off">
+            </div>
+            
+            <div class="level-message" id="puzzle-message"></div>
+        </div>
+    </div>
+
+    <!-- Level 3: Memory Match Game -->
+    <div id="level3Screen" class="screen">
+        <div class="level-container">
+            <div class="level-header">
+                <h2>Level 3: Memory Match 🎮</h2>
+                <p>Find all the matching pairs - the fewer moves, the better!</p>
+            </div>
+            
+            <div class="match-game">
+                <div id="matchGrid" class="match-grid"></div>
+            </div>
+            
+            <div class="match-stats">
+                <p>Pairs Found: <span id="matchCount">0</span>/6</p>
+            </div>
+            
+            <div class="level-message" id="match-message"></div>
+        </div>
+    </div>
+
+    <!-- Final Level: Love Message -->
+    <div id="finalScreen" class="screen">
+        <div class="final-container">
+            <div class="envelope-animation">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+                </div>
+            </div>
+            
+            <h2>💌 You've Unlocked the Final Message 💌</h2>
+            
+            <div class="love-letter" id="loveLetter">
+                <p>My Dearest,</p>
+                <p>You did it! You completed every challenge with the grace and beauty that defines who you are.</p>
+                <p>Every moment we've shared, every memory we've created together, fills my heart with joy and gratitude. From our first meeting to this very moment, you've made my life infinitely more beautiful.</p>
+                <p>I treasure the way you laugh, the sparkle in your eyes, and the warmth of your presence. You're not just my love—you're my best friend, my adventure, and my greatest blessing.</p>
+                <p>Thank you for being you. Thank you for loving me. Thank you for making every day an adventure worth remembering.</p>
+                <p>I can't wait to create countless more memories with you.</p>
+                <p>Forever yours,<br><span id="senderName">Your Love 💕</span></p>
+            </div>
+            
+            <button id="restartBtn" class="btn btn-primary">Play Again 🔄</button>
+        </div>
+    </div>
+
+    <!-- All Games Completed Screen -->
+    <div id="allGamesScreen" class="screen">
+        <div class="final-container">
+            <h2>🎉 Quest Complete! 🎉</h2>
+            
+            <div class="completion-summary">
+                <p class="summary-text">You've completed all the challenges!</p>
+                
+                <div class="score-recap">
+                    <div class="recap-item">
+                        <span class="recap-label">Trivia Score:</span>
+                        <span class="recap-value" id="recapTrivia">0/6</span>
+                    </div>
+                    <div class="recap-item">
+                        <span class="recap-label">Word Puzzle:</span>
+                        <span class="recap-value" id="recapPuzzle">✓ Completed</span>
+                    </div>
+                    <div class="recap-item">
+                        <span class="recap-label">Memory Match:</span>
+                        <span class="recap-value" id="recapMatch">✓ Completed</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="love-declaration">
+                <p class="declaration-title">💕 No Matter What 💕</p>
+                <p class="declaration-text">
+                    Whether you got every question right or made a few mistakes, 
+                    whether you matched all the pairs perfectly or took your time... 
+                    I will always love you.
+                </p>
+                <p class="declaration-text">
+                    You are my constant, my reason, and my forever. 
+                    No score, no game, no circumstance could ever change how deeply I love you.
+                </p>
+                <p class="declaration-text">
+                    You are enough. You are everything.
+                </p>
+                <p class="declaration-signature">Forever yours, always. 💕</p>
+            </div>
+            
+            <button id="finalRestartBtn" class="btn btn-primary">View Final Message ➜</button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
